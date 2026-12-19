@@ -83,7 +83,12 @@ async function bootstrap() {
     app.use(passport.session());
 
     app.enableCors({
-      origin: configService.get<string>('SERVER_PUBLIC_URL'),
+      // origin: [
+      //   'http://localhost:3000',
+      //   'http://127.0.0.1:5501/#/',
+      //   configService.get<string>('SERVER_PUBLIC_URL')
+      // ],
+      origin: "*",
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization'],
     });
